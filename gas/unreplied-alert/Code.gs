@@ -76,7 +76,11 @@ function checkUnreplied() {
     const from = extractAddress(last.getFrom());
 
     // 最後のメッセージが自分側 = 返信済み
-    if (own.has(from) || CONFIG.OWN_DOMAINS.some((d) => from.endsWith('@' + d))) continue;
+    if (own.has(from) || CONFIG.OWN_DOMAINS.some((d) => from.endsWith('@' + d))) {
+      // 返信済みのスレッドはGmail上も既読にする
+      if (thread.isUnread()) thread.markRead();
+      continue;
+    }
     // 自動送信（noreply等）は対象外
     if (/^(no-?reply|do-?not-?reply|mailer-daemon)@/i.test(from)) continue;
 
