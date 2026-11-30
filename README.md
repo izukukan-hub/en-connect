@@ -85,7 +85,7 @@ Vercelを想定。DBはVercel Marketplace経由の[Neon](https://vercel.com/mark
 
 ### 仕様・調整
 
-- 「スレッドの最後のメッセージが相手からで、24時間以上経過」したものを未返信とみなす。自分側のアドレス（`info@ennokama.com` / `res.enkama@gmail.com` / Gmailのエイリアス）から返信すれば解消される
+- 「スレッドの最後のメッセージが相手からで、24時間以上経過」したものを未返信とみなす。自分側のアドレス（`@ennokama.com` の全アドレス / `res.enkama@gmail.com` / Gmailのエイリアス）から返信すれば解消される。別のメールソフトから返信する場合は、送信時に `info@ennokama.com` をBccに入れておくこと（そのコピーが転送されて `res.enkama` のGmailに届き、返信済みと判定される）
 - 返信不要のスレッドには Gmail で `返信不要` ラベルを付けると通知対象から外れる
 - プロモーション/ソーシャル/フォーラムタブのメール、noreply系からのメールは除外
 - 判定時間・通知時刻・対象期間（直近14日）などは `Code.gs` 冒頭の `CONFIG` で変更できる

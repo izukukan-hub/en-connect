@@ -16,6 +16,8 @@ const CONFIG = {
   WATCH_ADDRESS: 'info@ennokama.com',
   // 自分側として扱うアドレス（これらからの送信は「返信済み」とみなす）
   OWN_ADDRESSES: ['info@ennokama.com', 'res.enkama@gmail.com'],
+  // このドメインからの送信もすべて自分側（スタッフ個人アドレスでの返信など）
+  OWN_DOMAINS: ['ennokama.com'],
   // 未返信とみなすまでの時間（時間）
   THRESHOLD_HOURS: 24,
   // これより古いスレッドは対象外（日）
@@ -74,7 +76,7 @@ function checkUnreplied() {
     const from = extractAddress(last.getFrom());
 
     // 最後のメッセージが自分側 = 返信済み
-    if (own.has(from)) continue;
+    if (own.has(from) || CONFIG.OWN_DOMAINS.some((d) => from.endsWith('@' + d))) continue;
     // 自動送信（noreply等）は対象外
     if (/^(no-?reply|do-?not-?reply|mailer-daemon)@/i.test(from)) continue;
 
