@@ -1,0 +1,102 @@
+手動送信用:チェックイン3日前メール(4種類)
+お名前・日付は送る前に差し替えてください。
+
+==================== 女性用(2F) / 日本語 ====================
+件名: 【En-Connect】チェックインのご案内((YYYY-MM-DD))
+
+(お名前) 様
+
+ご宿泊((YYYY-MM-DD))まであと3日となりました。チェックインのご案内です。
+チェックインは 15:00〜21:00、チェックアウトは 10:00 までです。
+
+■ 暗証番号
+・玄関(entrance): 0789
+・2Fのお部屋: 0678
+
+■ 鍵の開け方(KEYLEX 500)
+1. Cボタンを押します。
+2. 暗証番号を入力します。
+3. 鍵のつまみを右いっぱいに回します。
+4. ドアノブを回して開けます。
+
+■ 住所
+〒414-0002 静岡県伊東市湯川1-1-1(伊東駅から徒歩5分)
+
+ご不明な点がありましたら、このメールにご返信ください。
+
+En-Connect
+
+==================== 女性用(2F) / English ====================
+件名: [En-Connect] Check-in information ((YYYY-MM-DD))
+
+Dear (Name),
+
+Your stay ((YYYY-MM-DD)) is only 3 days away. Here is your check-in information.
+Check-in: 15:00-21:00 / Check-out: by 10:00.
+
+■ Door codes
+- Entrance: 0789
+- 2F room: 0678
+
+■ How to unlock (KEYLEX 500)
+1. Press the "C" button.
+2. Enter the code.
+3. Turn the lock knob all the way to the right.
+4. Turn the door knob to open the door.
+
+■ Address
+1-1-1 Yukawa, Ito, Shizuoka 414-0002 (5-minute walk from Ito Station)
+
+If you have any questions, please reply to this email.
+
+En-Connect
+
+==================== 男女共用(3F) / 日本語 ====================
+件名: 【En-Connect】チェックインのご案内((YYYY-MM-DD))
+
+(お名前) 様
+
+ご宿泊((YYYY-MM-DD))まであと3日となりました。チェックインのご案内です。
+チェックインは 15:00〜21:00、チェックアウトは 10:00 までです。
+
+■ 暗証番号
+・玄関(entrance): 0789
+・3Fのお部屋: 0789
+
+■ 鍵の開け方(KEYLEX 500)
+1. Cボタンを押します。
+2. 暗証番号を入力します。
+3. 鍵のつまみを右いっぱいに回します。
+4. ドアノブを回して開けます。
+
+■ 住所
+〒414-0002 静岡県伊東市湯川1-1-1(伊東駅から徒歩5分)
+
+ご不明な点がありましたら、このメールにご返信ください。
+
+En-Connect
+
+==================== 男女共用(3F) / English ====================
+件名: [En-Connect] Check-in information ((YYYY-MM-DD))
+
+Dear (Name),
+
+Your stay ((YYYY-MM-DD)) is only 3 days away. Here is your check-in information.
+Check-in: 15:00-21:00 / Check-out: by 10:00.
+
+■ Door codes
+- Entrance: 0789
+- 3F room: 0789
+
+■ How to unlock (KEYLEX 500)
+1. Press the "C" button.
+2. Enter the code.
+3. Turn the lock knob all the way to the right.
+4. Turn the door knob to open the door.
+
+■ Address
+1-1-1 Yukawa, Ito, Shizuoka 414-0002 (5-minute walk from Ito Station)
+
+If you have any questions, please reply to this email.
+
+En-Connect

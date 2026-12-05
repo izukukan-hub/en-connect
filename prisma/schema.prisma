@@ -32,3 +32,20 @@ model Redemption {
 
   @@unique([guestId, storeId])
 }
+
+// Booking.comの予約。確認メールをGoogle Apps Scriptが取り込み、
+// チェックイン3日前に部屋タイプ×言語に合うメールを自動送信する。
+model Reservation {
+  id            String    @id @default(cuid())
+  bookingId     String    @unique // Booking.comの予約番号（重複登録防止）
+  guestName     String?
+  roomType      String // "FEMALE"（女性用）| "MIXED"（男女共用）
+  lang          String // "ja" | "en"
+  guestEmail    String // Booking.comの中継アドレス
+  checkIn       DateTime // チェックイン日（日本時間の0時）
+  checkInSentAt DateTime? // 3日前メールの送信済み日時
+  lastError     String?
+  createdAt     DateTime  @default(now())
+
+  @@index([checkIn])
+}
