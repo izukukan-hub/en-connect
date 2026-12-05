@@ -9,7 +9,7 @@ export type Lang = "ja" | "en";
 const ENTRANCE = process.env.DOOR_CODE_ENTRANCE ?? "0789";
 const CODE_3F = process.env.DOOR_CODE_3F ?? "0789";
 const CODE_2F = process.env.DOOR_CODE_2F ?? "0678";
-const WHATSAPP = process.env.WHATSAPP_NUMBER ?? "";
+const WHATSAPP = process.env.WHATSAPP_NUMBER ?? "+81557557869";
 
 export function buildCheckinMail(p: {
   roomType: RoomType;
