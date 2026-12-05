@@ -44,7 +44,7 @@ export function buildCheckinMail(p: {
 ■ 住所
 〒414-0002 静岡県伊東市湯川1-1-1(伊東駅から徒歩5分)
 
-ご不明な点がありましたら、このメールにご返信ください。${WHATSAPP ? `\nWhatsApp: ${WHATSAPP}` : ""}
+ご不明な点がありましたら、このメールにご返信ください。
 
 En-Connect`,
     };
