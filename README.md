@@ -71,23 +71,3 @@ Vercelを想定。DBはVercel Marketplace経由の[Neon](https://vercel.com/mark
 3. デプロイ後、プロジェクトの「Storage」タブから「Neon」を追加（無料プランでOK）→ `DATABASE_URL` が自動で環境変数に追加される
 4. ローカルから `vercel env pull` などでその接続文字列を取得し、`npx prisma migrate deploy` を実行してテーブルを作成する
 5. 再デプロイして完了
-
-## 未返信メールアラート（Google Apps Script）
-
-`info@ennokama.com` 宛のメール（`res.enkama@gmail.com` に転送されているもの）に、24時間以上返信していないスレッドがあれば、毎朝9時に、`res.enkama@gmail.com` のGmailから `info@ennokama.com` 宛にまとめて通知メールを送る（転送設定により `res.enkama@gmail.com` の受信箱にも届く）。クーポンアプリ本体とは独立しており、コードは `gas/unreplied-alert/` にある。
-
-### 設定手順
-
-1. `res.enkama@gmail.com` でログインした状態で [script.google.com](https://script.google.com/) から新規プロジェクトを作成
-2. `gas/unreplied-alert/Code.gs` の内容を貼り付け、「プロジェクトの設定」で「appsscript.json をエディタで表示」をオンにして、`appsscript.json` も同じ内容に置き換える
-3. 関数 `setup` を選んで1回実行し、権限（Gmailの閲覧・送信）を承認する → 毎朝9時のトリガーが作成される
-4. 動作確認として関数 `checkUnreplied` を手動実行する（該当スレッドがあれば通知メールが届く）
-
-### 仕様・調整
-
-- 「スレッドの最後のメッセージが相手からで、24時間以上経過」したものを未返信とみなす。自分側のアドレス（`@ennokama.com` の全アドレス / `res.enkama@gmail.com` / Gmailのエイリアス）から返信すれば解消される。別のメールソフトから返信する場合は、送信時に `info@ennokama.com` をBccに入れておくこと（そのコピーが転送されて `res.enkama` のGmailに届き、返信済みと判定される）
-- 返信済みと判定されたスレッドは、毎朝の処理で Gmail 上も既読になる（`res.enkama` 側の受信箱が対象）
-- 返信不要のスレッドには Gmail で `返信不要` ラベルを付けると通知対象から外れる
-- プロモーション/ソーシャル/フォーラムタブのメール、noreply系からのメールは除外
-- 判定時間・通知時刻・対象期間（直近14日）などは `Code.gs` 冒頭の `CONFIG` で変更できる
-- Gmailの転送では宛先ヘッダーが `info@ennokama.com` のまま残る前提で `to:` 検索している。届かない場合は `CONFIG.WATCH_ADDRESS` 周りの検索条件（`checkUnreplied` 内の `query`）を調整する
