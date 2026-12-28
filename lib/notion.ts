@@ -10,7 +10,8 @@ export type Store = {
   name: string;
   description: string;
   address: string;
-  couponText: string;
+  couponLabel: string; // 「20%OFF」「500円引き」などの短いバッジ表示用テキスト（自動生成）
+  couponNote: string; // 条件・補足などの自由記述（Notionの「クーポン内容」）
   imageUrl: string | null;
 };
 
@@ -24,6 +25,35 @@ function plainText(prop: PageObjectResponse["properties"][string] | undefined): 
   if (!prop) return "";
   if (prop.type === "title") return prop.title.map((t) => t.plain_text).join("");
   if (prop.type === "rich_text") return prop.rich_text.map((t) => t.plain_text).join("");
+  return "";
+}
+
+function selectName(prop: PageObjectResponse["properties"][string] | undefined): string | null {
+  if (!prop || prop.type !== "select") return null;
+  return prop.select?.name ?? null;
+}
+
+function numberValue(prop: PageObjectResponse["properties"][string] | undefined): number | null {
+  if (!prop || prop.type !== "number") return null;
+  return prop.number;
+}
+
+/** 割引タイプ・割引額・割引率・対象商品から、バッジ表示用の短い文言を組み立てる */
+function buildCouponLabel(props: PageObjectResponse["properties"]): string {
+  const type = selectName(props["割引タイプ"]);
+  const amount = numberValue(props["割引額（円）"]);
+  const percent = numberValue(props["割引率（％）"]);
+  const targetItem = plainText(props["対象商品"]);
+
+  if (type === "定額" && amount != null) {
+    return `${amount}円引き${targetItem ? `（${targetItem}）` : ""}`;
+  }
+  if (type === "定率" && percent != null) {
+    return `${percent}%OFF${targetItem ? `（${targetItem}）` : ""}`;
+  }
+  if (type === "無料") {
+    return targetItem ? `${targetItem}無料` : "無料";
+  }
   return "";
 }
 
@@ -50,7 +80,8 @@ function toStore(page: PageObjectResponse): Store {
     name: plainText(props["Name"] ?? props["名前"]),
     description: plainText(props["Description"] ?? props["説明"] ?? props["概要"]),
     address: plainText(props["Address"] ?? props["住所"]),
-    couponText: plainText(props["Coupon"] ?? props["クーポン内容"]),
+    couponLabel: buildCouponLabel(props),
+    couponNote: plainText(props["Coupon"] ?? props["クーポン内容"]),
     imageUrl: firstImageUrl(props["Image"] ?? props["画像"]) ?? pageCoverUrl(page),
   };
 }

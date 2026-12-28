@@ -42,9 +42,12 @@ export function StoreCard({
         <h2 className="font-semibold">{store.name}</h2>
         {store.address && <p className="text-xs text-gray-500">{store.address}</p>}
         {store.description && <p className="text-sm text-gray-700">{store.description}</p>}
-        {store.couponText && (
-          <p className="mt-1 text-sm font-medium text-rose-600">{store.couponText}</p>
+        {store.couponLabel && (
+          <span className="mt-1 inline-block w-fit rounded bg-rose-600 px-2 py-0.5 text-sm font-bold text-white">
+            {store.couponLabel}
+          </span>
         )}
+        {store.couponNote && <p className="text-sm text-gray-700">{store.couponNote}</p>}
         <div className="mt-2">
           {used ? (
             <span className="inline-block rounded bg-gray-200 px-3 py-1 text-sm text-gray-500">
