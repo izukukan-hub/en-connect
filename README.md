@@ -5,7 +5,7 @@
 ## 仕組み
 
 - 客ごとに一意のURL（`/c/[token]`）を発行する。発行方法は2通り
-  - Booking.com予約の場合: チェックイン前メール（`/api/cron/checkin-mails`、現在はチェックイン3日前）の送信時に自動発行され、メール本文にURLが載る
+  - Booking.com予約の場合: チェックイン前メール（`/api/cron/checkin-mails`、現在はチェックイン3日前）の送信時に自動発行され、メール本文にURLが載る（`COUPON_MAIL_ENABLED="true"` の間だけ。クーポン内容の準備ができるまでは未設定 or `"false"` にしておき、URLを載せない）
   - それ以外（直接予約など）: 宿スタッフが管理画面（`/admin`）から手動で発行する
 - 客はそのURLを開くと、利用できる提携店舗の一覧とクーポン内容が表示される
 - 店舗データは、HP制作でも使っているNotionの「en-connect スポット」データベースを流用する（「クーポン対象」にチェックが入った店舗のみアプリに表示）
@@ -29,6 +29,7 @@ cp .env.example .env
 | `NOTION_STORES_DATABASE_ID` | 店舗一覧を管理するNotionデータベースのID |
 | `NOTION_STORES_ACTIVE_PROPERTY` | 店舗をアプリに掲載するかのチェックボックスのプロパティ名（省略時 `クーポン対象`） |
 | `COUPON_BASE_URL` | クーポンアプリの公開URL。チェックイン前メールに載せるリンクの生成に使う（独自ドメイン`coupon.en-connect.jp`が使えるようになったら書き換える） |
+| `COUPON_MAIL_ENABLED` | チェックイン前メールにクーポンURLを載せるか（`"true"`でON）。クーポン内容の準備ができて taku さんがOKするまでは未設定 or `"false"` のままにする |
 
 DBを初期化する（有効なPostgres接続文字列が`DATABASE_URL`に必要）。
 
