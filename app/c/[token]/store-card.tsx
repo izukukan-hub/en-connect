@@ -6,7 +6,13 @@ import { redeemStore } from "./actions";
 
 const TEXT: Record<
   Lang,
-  { confirm: (name: string) => string; used: string; pending: string; redeem: string }
+  {
+    confirm: (name: string) => string;
+    used: string;
+    pending: string;
+    redeem: string;
+    expiredAlert: string;
+  }
 > = {
   ja: {
     confirm: (name) =>
@@ -14,12 +20,14 @@ const TEXT: Record<
     used: "使用済み",
     pending: "処理中...",
     redeem: "来店済みにする（店舗スタッフ操作）",
+    expiredAlert: "このクーポンの有効期限は終了しています。",
   },
   en: {
     confirm: (name) => `[For store staff] Mark the coupon for "${name}" as used?`,
     used: "Used",
     pending: "Processing...",
     redeem: "Mark as visited (store staff only)",
+    expiredAlert: "This coupon has expired.",
   },
 };
 
@@ -43,8 +51,12 @@ export function StoreCard({
     if (!ok) return;
 
     startTransition(async () => {
-      await redeemStore(guestId, store.id, store.name);
-      setUsed(true);
+      const result = await redeemStore(guestId, store.id, store.name);
+      if (result.ok) {
+        setUsed(true);
+      } else {
+        window.alert(t.expiredAlert);
+      }
     });
   }
 
