@@ -15,6 +15,8 @@ export type Store = {
   couponLabel: string; // 「20%OFF」「500円引き」などの短いバッジ表示用テキスト（自動生成）
   couponNote: string; // 条件・補足などの自由記述（Notionの「クーポン内容」）
   imageUrl: string | null;
+  hours: string; // 営業時間
+  holiday: string; // 定休日
 };
 
 function getClient() {
@@ -121,6 +123,8 @@ function toStore(page: PageObjectResponse, lang: Lang): Store {
     couponLabel: buildCouponLabel(props, lang),
     couponNote: localizedText(props, lang, "クーポン内容(EN)", ["Coupon", "クーポン内容"]),
     imageUrl: firstImageUrl(props["Image"] ?? props["画像"]) ?? pageCoverUrl(page),
+    hours: localizedText(props, lang, "hours_en", ["営業時間要約", "営業時間"]),
+    holiday: localizedText(props, lang, "holiday_en", ["定休日"]),
   };
 }
 

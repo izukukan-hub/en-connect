@@ -12,6 +12,8 @@ const TEXT: Record<
     pending: string;
     redeem: string;
     expiredAlert: string;
+    hours: string;
+    holiday: string;
   }
 > = {
   ja: {
@@ -21,6 +23,8 @@ const TEXT: Record<
     pending: "処理中...",
     redeem: "来店済みにする（店舗スタッフ操作）",
     expiredAlert: "このクーポンの有効期限は終了しています。",
+    hours: "営業時間",
+    holiday: "定休日",
   },
   en: {
     confirm: (name) => `[For store staff] Mark the coupon for "${name}" as used?`,
@@ -28,6 +32,8 @@ const TEXT: Record<
     pending: "Processing...",
     redeem: "Mark as visited (store staff only)",
     expiredAlert: "This coupon has expired.",
+    hours: "Hours",
+    holiday: "Closed",
   },
 };
 
@@ -74,6 +80,13 @@ export function StoreCard({
         <h2 className="font-semibold">{store.name}</h2>
         {store.address && <p className="text-xs text-gray-500">{store.address}</p>}
         {store.description && <p className="text-sm text-gray-700">{store.description}</p>}
+        {(store.hours || store.holiday) && (
+          <p className="text-xs text-gray-500">
+            {store.hours && `${t.hours}: ${store.hours}`}
+            {store.hours && store.holiday && "　"}
+            {store.holiday && `${t.holiday}: ${store.holiday}`}
+          </p>
+        )}
         {store.couponLabel && (
           <span className="mt-1 inline-block w-fit rounded bg-rose-600 px-2 py-0.5 text-sm font-bold text-white">
             {store.couponLabel}
