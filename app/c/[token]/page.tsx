@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { getActiveStores, type Store, type Lang } from "@/lib/notion";
@@ -22,19 +23,41 @@ const TEXT = {
   },
 } satisfies Record<Lang, Record<string, string>>;
 
+function LangSwitcher({ token, lang }: { token: string; lang: Lang }) {
+  return (
+    <div className="mb-4 flex gap-3 text-sm">
+      <Link
+        href={`/c/${token}?lang=ja`}
+        className={lang === "ja" ? "font-semibold underline" : "text-gray-400"}
+      >
+        日本語
+      </Link>
+      <Link
+        href={`/c/${token}?lang=en`}
+        className={lang === "en" ? "font-semibold underline" : "text-gray-400"}
+      >
+        English
+      </Link>
+    </div>
+  );
+}
+
 export default async function GuestCouponPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ token: string }>;
+  searchParams: Promise<{ lang?: string }>;
 }) {
   const { token } = await params;
+  const { lang: langParam } = await searchParams;
   const guest = await prisma.guest.findUnique({
     where: { token },
     include: { redemptions: true },
   });
   if (!guest) notFound();
 
-  const lang: Lang = guest.lang === "en" ? "en" : "ja";
+  const lang: Lang = langParam === "ja" || langParam === "en" ? langParam : guest.lang === "en" ? "en" : "ja";
   const t = TEXT[lang];
 
   let stores: Store[] = [];
@@ -49,6 +72,7 @@ export default async function GuestCouponPage({
 
   return (
     <div className="mx-auto max-w-2xl px-6 py-10">
+      <LangSwitcher token={token} lang={lang} />
       <h1 className="mb-1 text-xl font-semibold">
         {lang === "en"
           ? `${guest.name ?? t.defaultGuest}${t.titleSuffix}`
