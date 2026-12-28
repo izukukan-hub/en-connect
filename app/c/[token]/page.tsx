@@ -1,5 +1,7 @@
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import type { Metadata } from "next";
 import { prisma } from "@/lib/prisma";
 import { getActiveStores, type Store, type Lang } from "@/lib/notion";
 import { couponExpiryInfo } from "@/lib/coupon-expiry";
@@ -11,7 +13,7 @@ const TEXT = {
   ja: {
     titleSuffix: "限定クーポン",
     defaultGuest: "ご宿泊のお客様",
-    subtitle: "伊東エリアの提携店舗でご利用いただけます。",
+    subtitle: "伊東のゲストハウス En-Connect にご宿泊のお客様向け、周辺提携店舗のクーポンです。",
     loadError: "店舗情報の取得に失敗しました。時間をおいて再度お試しください。",
     empty: "現在ご利用いただけるクーポンはありません。",
     validUntil: (date: string) => `有効期限: ${date}まで`,
@@ -20,7 +22,7 @@ const TEXT = {
   en: {
     titleSuffix: "'s exclusive coupons",
     defaultGuest: "Dear guest",
-    subtitle: "Available at partner shops in the Ito area.",
+    subtitle: "For guests staying at En-Connect guesthouse in Ito, usable at partner shops nearby.",
     loadError: "Failed to load store information. Please try again later.",
     empty: "No coupons are available right now.",
     validUntil: (date: string) => `Valid until ${date}`,
@@ -30,6 +32,18 @@ const TEXT = {
   Lang,
   { titleSuffix: string; defaultGuest: string; subtitle: string; loadError: string; empty: string; validUntil: (date: string) => string; expired: string }
 >;
+
+export async function generateMetadata(): Promise<Metadata> {
+  return {
+    title: "En-Connect 限定クーポン",
+    description: TEXT.ja.subtitle,
+    openGraph: {
+      title: "En-Connect 限定クーポン",
+      description: TEXT.ja.subtitle,
+      images: ["/logo-enconnect.png"],
+    },
+  };
+}
 
 function formatLastValidDate(date: Date, lang: Lang): string {
   return date.toLocaleDateString(lang === "en" ? "en-US" : "ja-JP", {
@@ -92,6 +106,14 @@ export default async function GuestCouponPage({
 
   return (
     <div className="mx-auto max-w-2xl px-6 py-10">
+      <Image
+        src="/logo-enconnect.png"
+        alt="En-Connect"
+        width={434}
+        height={342}
+        className="mb-4 h-14 w-auto"
+        priority
+      />
       <LangSwitcher token={token} lang={lang} />
       <h1 className="mb-1 text-xl font-semibold">
         {lang === "en"
