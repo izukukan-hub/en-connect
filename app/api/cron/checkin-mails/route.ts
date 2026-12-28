@@ -36,7 +36,7 @@ export async function GET(request: Request) {
         let guestId = r.guestId;
         if (!guestId) {
           const guest = await prisma.guest.create({
-            data: { name: r.guestName, checkIn: r.checkIn },
+            data: { name: r.guestName, checkIn: r.checkIn, lang: r.lang },
           });
           guestId = guest.id;
           await prisma.reservation.update({ where: { id: r.id }, data: { guestId } });

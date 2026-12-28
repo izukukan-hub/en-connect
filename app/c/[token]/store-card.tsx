@@ -1,25 +1,45 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import type { Store } from "@/lib/notion";
+import type { Store, Lang } from "@/lib/notion";
 import { redeemStore } from "./actions";
+
+const TEXT: Record<
+  Lang,
+  { confirm: (name: string) => string; used: string; pending: string; redeem: string }
+> = {
+  ja: {
+    confirm: (name) =>
+      `【店舗スタッフの方へ】\n「${name}」のクーポンを使用済みにします。よろしいですか？`,
+    used: "使用済み",
+    pending: "処理中...",
+    redeem: "来店済みにする（店舗スタッフ操作）",
+  },
+  en: {
+    confirm: (name) => `[For store staff] Mark the coupon for "${name}" as used?`,
+    used: "Used",
+    pending: "Processing...",
+    redeem: "Mark as visited (store staff only)",
+  },
+};
 
 export function StoreCard({
   store,
   guestId,
+  lang,
   initiallyUsed,
 }: {
   store: Store;
   guestId: string;
+  lang: Lang;
   initiallyUsed: boolean;
 }) {
   const [used, setUsed] = useState(initiallyUsed);
   const [isPending, startTransition] = useTransition();
+  const t = TEXT[lang];
 
   function handleRedeem() {
-    const ok = window.confirm(
-      `【店舗スタッフの方へ】\n「${store.name}」のクーポンを使用済みにします。よろしいですか？`,
-    );
+    const ok = window.confirm(t.confirm(store.name));
     if (!ok) return;
 
     startTransition(async () => {
@@ -51,7 +71,7 @@ export function StoreCard({
         <div className="mt-2">
           {used ? (
             <span className="inline-block rounded bg-gray-200 px-3 py-1 text-sm text-gray-500">
-              使用済み
+              {t.used}
             </span>
           ) : (
             <button
@@ -60,7 +80,7 @@ export function StoreCard({
               disabled={isPending}
               className="rounded bg-black px-3 py-1 text-sm text-white disabled:opacity-50"
             >
-              {isPending ? "処理中..." : "来店済みにする（店舗スタッフ操作）"}
+              {isPending ? t.pending : t.redeem}
             </button>
           )}
         </div>

@@ -16,6 +16,7 @@ model Guest {
   id          String       @id @default(cuid())
   token       String       @unique @default(cuid())
   name        String?
+  lang        String       @default("ja") // "ja" | "en"（客用ページの表示言語）
   checkIn     DateTime?
   checkOut    DateTime?
   createdAt   DateTime     @default(now())

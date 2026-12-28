@@ -10,10 +10,12 @@ export async function createGuest(_prevState: { error: string | null } | undefin
   const name = String(formData.get("name") ?? "").trim();
   const checkInRaw = String(formData.get("checkIn") ?? "");
   const checkOutRaw = String(formData.get("checkOut") ?? "");
+  const lang = formData.get("lang") === "en" ? "en" : "ja";
 
   await prisma.guest.create({
     data: {
       name: name || null,
+      lang,
       checkIn: checkInRaw ? new Date(checkInRaw) : null,
       checkOut: checkOutRaw ? new Date(checkOutRaw) : null,
     },

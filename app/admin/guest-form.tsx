@@ -27,6 +27,13 @@ export function GuestForm() {
         <label className="text-sm text-gray-600">チェックアウト</label>
         <input type="date" name="checkOut" className="rounded border px-3 py-2" />
       </div>
+      <div className="flex flex-col">
+        <label className="text-sm text-gray-600">表示言語</label>
+        <select name="lang" defaultValue="ja" className="rounded border px-3 py-2">
+          <option value="ja">日本語</option>
+          <option value="en">English</option>
+        </select>
+      </div>
       <button
         type="submit"
         disabled={pending}

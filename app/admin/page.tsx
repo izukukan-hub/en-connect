@@ -39,6 +39,7 @@ export default async function AdminPage() {
         <thead>
           <tr className="border-b text-left text-gray-500">
             <th className="py-2">お客様名</th>
+            <th className="py-2">言語</th>
             <th className="py-2">チェックイン</th>
             <th className="py-2">チェックアウト</th>
             <th className="py-2">来店済み数</th>
@@ -51,6 +52,7 @@ export default async function AdminPage() {
             return (
               <tr key={guest.id} className="border-b">
                 <td className="py-2">{guest.name ?? "-"}</td>
+                <td className="py-2">{guest.lang === "en" ? "English" : "日本語"}</td>
                 <td className="py-2">{formatDate(guest.checkIn)}</td>
                 <td className="py-2">{formatDate(guest.checkOut)}</td>
                 <td className="py-2">{guest.redemptions.length}</td>
@@ -65,7 +67,7 @@ export default async function AdminPage() {
           })}
           {guests.length === 0 && (
             <tr>
-              <td colSpan={5} className="py-6 text-center text-gray-400">
+              <td colSpan={6} className="py-6 text-center text-gray-400">
                 まだお客様が登録されていません
               </td>
             </tr>
