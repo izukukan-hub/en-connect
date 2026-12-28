@@ -30,6 +30,17 @@ export async function GET(request: Request) {
   const results: { bookingId: string; ok: boolean; error?: string }[] = [];
   for (const r of list) {
     try {
+      // メールアドレスが無い予約（Apps Script取り込み分）は、このメールでは送れない。
+      // 案内はGAS側のリマインド（スタッフ経由でOTAメッセージへ）で届いている想定なのでスキップする。
+      if (!r.guestEmail) {
+        await prisma.reservation.update({
+          where: { id: r.id },
+          data: { checkInSentAt: new Date(), lastError: "guestEmail未設定のためスキップ（OTA経由はGAS側で案内済み）" },
+        });
+        results.push({ bookingId: r.bookingId, ok: true });
+        continue;
+      }
+
       // クーポンアプリ用のGuestをまだ発行していなければ、ここで発行する（ONの間だけ）
       let couponUrl: string | undefined;
       if (COUPON_MAIL_ENABLED) {

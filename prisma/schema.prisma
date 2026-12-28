@@ -42,8 +42,8 @@ model Reservation {
   bookingId     String    @unique // Booking.comの予約番号（重複登録防止）
   guestName     String?
   roomType      String // "FEMALE"（女性用）| "MIXED"（男女共用）
-  lang          String // "ja" | "en"
-  guestEmail    String // Booking.comの中継アドレス
+  lang          String    @default("ja") // "ja" | "en"
+  guestEmail    String? // Booking.comの中継アドレス（Apps Script取り込みでは取得できないことが多い）
   checkIn       DateTime // チェックイン日（日本時間の0時）
   checkOut      DateTime? // チェックアウト日（日本時間の0時）。クーポンの有効期限の計算に使う
   checkInSentAt DateTime? // チェックイン前メールの送信済み日時

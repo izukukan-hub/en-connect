@@ -80,24 +80,31 @@ Booking.com予約（`Reservation`）は、チェックイン前メール送信�
 
 `/c/[token]` は各客専用のページ。利用可能な店舗とクーポン内容が並び、各店舗に「来店済みにする（店舗スタッフ操作）」ボタンがある。**このボタンは客が来店した店舗のスタッフが押す想定**（客のスマホ画面を見せてもらい、その場でスタッフが押す）。押すと確認ダイアログが出て、OKを押すとそのクーポンは使用済みになり再利用できなくなる。
 
-## Booking.com予約取り込み（Apps Script連携）
+## OTA予約取り込み（Apps Script連携）
 
-Google Apps Scriptが、Booking.comの予約確認メールを解析して `POST /api/reservations` に送る想定。
+`enconnect.izu@gmail.com`のGoogle Apps Script「En-Connect OTA予約カレンダー取り込み」（`取り込み.gs`）が、
+Booking.com/Trip.comの予約確認メールを解析してGoogleカレンダーに登録するのとあわせて、`POST /api/reservations` にも送る。
 
 - ヘッダー: `Authorization: Bearer <INGEST_SECRET>`
 - ボディ（JSON）:
 
 | フィールド | 型 | 必須 | 説明 |
 | --- | --- | --- | --- |
-| `bookingId` | string | ✓ | Booking.comの予約番号（重複登録防止のキー） |
+| `bookingId` | string | ✓ | 予約番号（重複登録防止のキー。GAS側の`reservationNo`） |
 | `guestName` | string | | 客の名前 |
 | `roomType` | `"FEMALE"` \| `"MIXED"` | ✓ | 部屋タイプ |
-| `lang` | `"ja"` \| `"en"` | ✓ | チェックイン前メール・クーポンページの言語 |
-| `guestEmail` | string | ✓ | Booking.comの中継アドレス |
+| `lang` | `"ja"` \| `"en"` | | チェックイン前メール・クーポンページの言語（省略時は`"ja"`。OTAメールからは言語を判定できないため、客はクーポンページ上部の切り替えリンクで変更できる） |
+| `guestEmail` | string | | 客の実メールアドレス（OTA経由だと取得できないことが多く、その場合は省略してよい） |
 | `checkIn` | `"YYYY-MM-DD"` | ✓ | チェックイン日 |
-| `checkOut` | `"YYYY-MM-DD"` | | チェックアウト日。**これを送ってもらうと、自動発行されるクーポンにも有効期限（チェックアウト翌日まで）が付く**。送られてこなければ無期限扱い |
+| `checkOut` | `"YYYY-MM-DD"` | | チェックアウト日。**これを送ると、クーポンにも有効期限（チェックアウト翌日まで）が付く**。省略すると無期限扱い |
 
 同じ`bookingId`で再送した場合は上書きされる（送信済みフラグは保持）。
+
+レスポンス（JSON）は `{ "ok": true }`、`COUPON_MAIL_ENABLED="true"` の間はさらに `couponUrl` も返す
+（taku さんがOKするまでは未設定 or `"false"` にしておき、`couponUrl` を返さない＝クーポンの存在自体を知らせない）。
+`取り込み.gs`はこの`couponUrl`をカレンダーの予定の説明欄に保存し、`リマインド.gs`がチェックイン3日前の案内を送るときに、
+本来の案内文（暗証番号など重要事項）とは**別のメッセージ**として、スタッフ宛てにクーポンURLを知らせる
+（クーポンの案内は量が多い本文に埋もれやすいため）。
 
 ## デプロイ
 
