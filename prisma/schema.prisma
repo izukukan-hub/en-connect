@@ -20,6 +20,7 @@ model Guest {
   checkOut    DateTime?
   createdAt   DateTime     @default(now())
   redemptions Redemption[]
+  reservation Reservation?
 }
 
 model Redemption {
@@ -34,7 +35,7 @@ model Redemption {
 }
 
 // Booking.comの予約。確認メールをGoogle Apps Scriptが取り込み、
-// チェックイン3日前に部屋タイプ×言語に合うメールを自動送信する。
+// チェックイン前（現在は3日前）に部屋タイプ×言語に合うメールを自動送信する。
 model Reservation {
   id            String    @id @default(cuid())
   bookingId     String    @unique // Booking.comの予約番号（重複登録防止）
@@ -43,9 +44,12 @@ model Reservation {
   lang          String // "ja" | "en"
   guestEmail    String // Booking.comの中継アドレス
   checkIn       DateTime // チェックイン日（日本時間の0時）
-  checkInSentAt DateTime? // 3日前メールの送信済み日時
+  checkInSentAt DateTime? // チェックイン前メールの送信済み日時
   lastError     String?
   createdAt     DateTime  @default(now())
+
+  guestId String? @unique // クーポンアプリ用に発行したGuest（送信時に自動作成）
+  guest   Guest?  @relation(fields: [guestId], references: [id])
 
   @@index([checkIn])
 }

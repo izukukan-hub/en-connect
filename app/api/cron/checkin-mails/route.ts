@@ -6,6 +6,9 @@ import { buildCheckinMail, type Lang, type RoomType } from "@/lib/checkin-templa
 // Vercel Cronは Authorization: Bearer <CRON_SECRET> を付けて呼び出す。
 export const dynamic = "force-dynamic";
 
+// クーポンアプリの公開URL（独自ドメインが使えるようになったら env で上書きする）
+const COUPON_BASE_URL = process.env.COUPON_BASE_URL ?? "https://en-connect-six.vercel.app";
+
 const DAY = 24 * 60 * 60 * 1000;
 
 export async function GET(request: Request) {
@@ -25,11 +28,23 @@ export async function GET(request: Request) {
   const results: { bookingId: string; ok: boolean; error?: string }[] = [];
   for (const r of list) {
     try {
+      // クーポンアプリ用のGuestをまだ発行していなければ、ここで発行する
+      let guestId = r.guestId;
+      if (!guestId) {
+        const guest = await prisma.guest.create({
+          data: { name: r.guestName, checkIn: r.checkIn },
+        });
+        guestId = guest.id;
+        await prisma.reservation.update({ where: { id: r.id }, data: { guestId } });
+      }
+      const guest = await prisma.guest.findUniqueOrThrow({ where: { id: guestId } });
+
       const mail = buildCheckinMail({
         roomType: r.roomType as RoomType,
         lang: r.lang as Lang,
         guestName: r.guestName,
         checkIn: r.checkIn.toLocaleDateString("sv-SE", { timeZone: "Asia/Tokyo" }),
+        couponUrl: `${COUPON_BASE_URL}/c/${guest.token}`,
       });
       await sendMail({ to: r.guestEmail, ...mail });
       await prisma.reservation.update({

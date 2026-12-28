@@ -4,7 +4,9 @@
 
 ## 仕組み
 
-- 予約確定時に、宿スタッフが管理画面（`/admin`）から客ごとに一意のURL（`/c/[token]`）を発行する
+- 客ごとに一意のURL（`/c/[token]`）を発行する。発行方法は2通り
+  - Booking.com予約の場合: チェックイン前メール（`/api/cron/checkin-mails`、現在はチェックイン3日前）の送信時に自動発行され、メール本文にURLが載る
+  - それ以外（直接予約など）: 宿スタッフが管理画面（`/admin`）から手動で発行する
 - 客はそのURLを開くと、利用できる提携店舗の一覧とクーポン内容が表示される
 - 店舗データは、HP制作でも使っているNotionの「en-connect スポット」データベースを流用する（「クーポン対象」にチェックが入った店舗のみアプリに表示）
 - 来店時、店舗スタッフが客の画面上で「来店済みにする」を押すと、そのクーポンは使用済みになり以後使えなくなる
@@ -26,6 +28,7 @@ cp .env.example .env
 | `NOTION_TOKEN` | Notion Integrationのトークン（[notion.so/my-integrations](https://www.notion.so/my-integrations)で発行） |
 | `NOTION_STORES_DATABASE_ID` | 店舗一覧を管理するNotionデータベースのID |
 | `NOTION_STORES_ACTIVE_PROPERTY` | 店舗をアプリに掲載するかのチェックボックスのプロパティ名（省略時 `クーポン対象`） |
+| `COUPON_BASE_URL` | クーポンアプリの公開URL。チェックイン前メールに載せるリンクの生成に使う（独自ドメイン`coupon.en-connect.jp`が使えるようになったら書き換える） |
 
 DBを初期化する（有効なPostgres接続文字列が`DATABASE_URL`に必要）。
 
@@ -57,6 +60,8 @@ HP制作で使っている「en-connect スポット」データベース（既�
 ## 管理画面（客URLの発行）
 
 `/admin` にアクセスし、`ADMIN_PASSWORD` でログインする。客の名前・チェックイン/アウト日（任意）を入力して「URLを発行」を押すと、一覧に専用URLが表示される。これをコピーして予約確定メールなどで客に送る。
+
+Booking.com予約（`Reservation`）は、チェックイン前メール送信時に自動でURLが発行されるため、ここで手動発行する必要はない。`/admin`の一覧には両方の客（手動発行・自動発行）が表示される。
 
 ## 客用ページ（クーポン一覧）
 

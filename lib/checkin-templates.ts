@@ -1,4 +1,4 @@
-// チェックイン3日前に送る案内メールの文面。
+// チェックイン前（現在は3日前）に送る案内メールの文面。
 // 部屋タイプ（FEMALE=女性用2F / MIXED=男女共用3F）× 言語（ja / en）で切り替える。
 // ※ 文面・暗証番号は、Booking.comに作成済みの定型文に合わせて確認・修正すること。
 //   2F（女性用）の暗証番号は 0678（環境変数 DOOR_CODE_2F で上書き可）。
@@ -16,6 +16,7 @@ export function buildCheckinMail(p: {
   lang: Lang;
   guestName: string | null;
   checkIn: string; // 表示用の日付 例: 2026-12-21
+  couponUrl?: string; // 周辺店舗クーポンアプリの、このお客様専用URL
 }): { subject: string; text: string } {
   const floorCode = p.roomType === "FEMALE" ? CODE_2F : CODE_3F;
   const floor = p.roomType === "FEMALE" ? "2F" : "3F";
@@ -43,7 +44,7 @@ export function buildCheckinMail(p: {
 
 ■ 住所
 〒414-0002 静岡県伊東市湯川1-1-1(伊東駅から徒歩5分)
-
+${p.couponUrl ? `\n■ 周辺店舗のクーポン\n滞在中に使える、伊東の周辺店舗のクーポンはこちらです。\n${p.couponUrl}\n` : ""}
 ご不明な点がありましたら、このメールにご返信ください。
 
 En-Connect`,
@@ -68,7 +69,7 @@ Check-in: 15:00-21:00 / Check-out: by 10:00.
 
 ■ Address
 1-1-1 Yukawa, Ito, Shizuoka 414-0002 (5-minute walk from Ito Station)
-
+${p.couponUrl ? `\n■ Local coupons\nHere are coupons for shops around Ito you can use during your stay.\n${p.couponUrl}\n` : ""}
 If you have any questions, please reply to this email.${WHATSAPP ? `\nWhatsApp: ${WHATSAPP}` : ""}
 
 En-Connect`,
