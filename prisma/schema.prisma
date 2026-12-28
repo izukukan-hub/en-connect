@@ -45,6 +45,7 @@ model Reservation {
   lang          String // "ja" | "en"
   guestEmail    String // Booking.comの中継アドレス
   checkIn       DateTime // チェックイン日（日本時間の0時）
+  checkOut      DateTime? // チェックアウト日（日本時間の0時）。クーポンの有効期限の計算に使う
   checkInSentAt DateTime? // チェックイン前メールの送信済み日時
   lastError     String?
   createdAt     DateTime  @default(now())

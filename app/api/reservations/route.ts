@@ -15,19 +15,22 @@ export async function POST(request: Request) {
     typeof b.guestEmail !== "string" ||
     !["FEMALE", "MIXED"].includes(b.roomType) ||
     !["ja", "en"].includes(b.lang) ||
-    !/^\d{4}-\d{2}-\d{2}$/.test(b.checkIn ?? "")
+    !/^\d{4}-\d{2}-\d{2}$/.test(b.checkIn ?? "") ||
+    (b.checkOut != null && !/^\d{4}-\d{2}-\d{2}$/.test(b.checkOut))
   ) {
     return new Response("Bad Request", { status: 400 });
   }
 
   // 日本時間のその日の0時として保存する
   const checkIn = new Date(`${b.checkIn}T00:00:00+09:00`);
+  const checkOut = b.checkOut ? new Date(`${b.checkOut}T00:00:00+09:00`) : null;
   const data = {
     guestName: typeof b.guestName === "string" ? b.guestName : null,
     roomType: b.roomType,
     lang: b.lang,
     guestEmail: b.guestEmail,
     checkIn,
+    checkOut,
   };
   // 変更・再送でも同じ予約番号なら上書きする（送信済みの記録は残す）
   await prisma.reservation.upsert({
