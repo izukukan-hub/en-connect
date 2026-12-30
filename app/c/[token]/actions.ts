@@ -11,7 +11,7 @@ export async function redeemStore(
   const guest = await prisma.guest.findUnique({ where: { id: guestId } });
   if (!guest) return { ok: false };
 
-  const expiry = couponExpiryInfo(guest.checkOut);
+  const expiry = couponExpiryInfo(guest.checkIn);
   if (expiry.hasExpiry && expiry.expired) return { ok: false };
 
   await prisma.redemption.upsert({

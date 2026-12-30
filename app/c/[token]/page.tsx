@@ -90,7 +90,7 @@ export default async function GuestCouponPage({
 
   const lang: Lang = langParam === "ja" || langParam === "en" ? langParam : guest.lang === "en" ? "en" : "ja";
   const t = TEXT[lang];
-  const expiry = couponExpiryInfo(guest.checkOut);
+  const expiry = couponExpiryInfo(guest.checkIn);
 
   let stores: Store[] = [];
   let loadError = false;
